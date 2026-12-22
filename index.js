@@ -15,8 +15,7 @@ app.get('/books', (req, res) => {
 });
 
 app.get('/books/:id', (req, res) => {
-    const book = books.find((b) => b.id === parseInt(req.params.id));
-    console.log(typeof(req.params.id), book);
+    const book = books.find(b => b.id === parseInt(req.params.id));
 
     if (book) {
         res.status(200).json(book);
@@ -27,7 +26,7 @@ app.get('/books/:id', (req, res) => {
 
 app.post('/books', (req, res) => {
     const newBook = {
-        id: books.length + 1,
+        id: books.length ? Math.max(...books.map(b => b.id)) + 1 : 1,
         title: req.body.title,
         author: req.body.author,
         price: req.body.price,
@@ -39,17 +38,38 @@ app.post('/books', (req, res) => {
 });
 
 app.patch('/books/:id', (req, res) => {
-    res.send("I'm in the patch method");
+    const book = books.find(b => b.id === parseInt(req.params.id));
+
+    if (book) {
+        Object.assign(book, req.body, { id: book.id });
+        res.status(200).json(book);
+    } else {
+        res.status(404).json({ message: 'Book not found' });
+    }
 });
 
 app.put('/books/:id', (req, res) => {
-    res.send("I'm in the put method");
+    const index = books.findIndex(b => b.id === parseInt(req.params.id));
+
+    if (index !== -1) {
+        books[index] = {
+            id: books[index].id,
+            title: req.body.title,
+            author: req.body.author,
+            price: req.body.price,
+            quantity: req.body.quantity
+        };
+
+        res.status(200).json(books[index]);
+    } else {
+        res.status(404).json({ message: 'Book not found' });
+    }
 });
 
 app.delete('/books/:id', (req, res) => {
     const initialLength = books.length;
 
-    books = books.filter((book) => book.id !== parseInt(req.params.id));
+    books = books.filter(b => b.id !== parseInt(req.params.id));
 
     if (books.length === initialLength) {
         return res.status(404).json({ message: 'Book not found' });
@@ -61,6 +81,7 @@ app.delete('/books/:id', (req, res) => {
 app.listen(port, () => {
     console.log(`Server is running on http://localhost:${port}`);
 });
+
 
 // To initialize the Node.js project: npm init -y
 // To install Express: npm install express
