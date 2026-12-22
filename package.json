@@ -1,0 +1,72 @@
+
+Postman – CRUD Operations
+Open Postman in VS Code.
+
+Click New HTTP Request.
+
+Select the required method.
+
+Enter the URL.
+
+For POST, PUT and PATCH: Body → raw → JSON.
+
+Enter the JSON data and click Send.
+
+Check the response output.
+
+All 6 operations
+Method
+
+URL
+
+GET
+
+http://localhost:3000/books
+
+GET
+
+http://localhost:3000/books/1
+
+POST
+
+http://localhost:3000/books
+
+PUT
+
+http://localhost:3000/books/1
+
+PATCH
+
+http://localhost:3000/books/1
+
+DELETE
+
+http://localhost:3000/books/1
+
+POST – Body
+{
+  "title": "Java",
+  "author": "James",
+  "price": 30
+}
+
+PUT – Body
+{
+  "title": "Python",
+  "author": "Guido",
+  "price": 40
+}
+
+PATCH – Body
+{
+  "price": 50
+}
+
+DELETE – No body required
+Select DELETE → Enter URL → Click Send.
+
+Expected output:
+
+{
+  "message": "Book deleted successfully"
+}
