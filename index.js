@@ -62,7 +62,6 @@ app.listen(port, () => {
     console.log(`Server is running on http://localhost:${port}`);
 });
 
-----------------
 // To initialize the Node.js project: npm init -y
 // To install Express: npm install express
 // To run the application: node index.js
