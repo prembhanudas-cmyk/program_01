@@ -1,4 +1,60 @@
 
+
+const express = require('express');
+const app = express();
+
+app.use(express.json());
+
+let books = [
+    { id: 1, title: "Java", price: 200 },
+    { id: 2, title: "Python", price: 300 }
+];
+
+// GET - Display all books
+app.get('/books', (req, res) => {
+    res.json(books);
+});
+
+// GET - Display book by ID
+app.get('/books/:id', (req, res) => {
+    const book = books.find(b => b.id == req.params.id);
+    res.json(book || { message: "Book not found" });
+});
+
+// POST - Add book
+app.post('/books', (req, res) => {
+    const book = { id: Date.now(), ...req.body };
+    books.push(book);
+    res.json(book);
+});
+
+// PUT - Update complete book
+app.put('/books/:id', (req, res) => {
+    const book = books.find(b => b.id == req.params.id);
+    if (!book) return res.status(404).json({ message: "Book not found" });
+    Object.assign(book, req.body);
+    res.json(book);
+});
+
+// PATCH - Update selected details
+app.patch('/books/:id', (req, res) => {
+    const book = books.find(b => b.id == req.params.id);
+    if (!book) return res.status(404).json({ message: "Book not found" });
+    Object.assign(book, req.body);
+    res.json(book);
+});
+
+// DELETE - Delete book
+app.delete('/books/:id', (req, res) => {
+    books = books.filter(b => b.id != req.params.id);
+    res.json({ message: "Book deleted successfully" });
+});
+
+// Start server
+app.listen(3000, () => {
+    console.log("Server running on http://localhost:3000");
+});
+
 Postman – CRUD Operations
 Open Postman in VS Code.
 
